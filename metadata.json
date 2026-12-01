@@ -1,0 +1,6 @@
+{
+  "name": "Sargam — Birthday Keepsake",
+  "description": "A personalized December 2 birthday tribute, animated photo slideshow, and romantic music keepsake for Sargam (Lado Rani).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
