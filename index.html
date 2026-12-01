@@ -26,12 +26,20 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
-      if (
-        location.hostname.endsWith('github.io') &&
-        document.querySelector('script[src="/src/main.tsx"]')
-      ) {
-        location.replace('./docs/' + location.search + location.hash);
-      }
+      (function () {
+        if (
+          location.hostname.endsWith('github.io') &&
+          document.querySelector('script[src="/src/main.tsx"]')
+        ) {
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                location.replace('./docs/' + location.search + location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+      })();
     </script>
   </body>
 </html>
